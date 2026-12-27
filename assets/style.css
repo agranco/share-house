@@ -121,3 +121,7 @@ footer{
 .admin-row .path{font-size:12px;color:var(--dim);word-break:break-all}
 .admin-row .del{color:#ff8a8a;border-color:#4a2f2f;padding:4px 10px;font-size:13px}
 .admin-row .del:hover{color:#ffb3b3;border-color:#7a4040}
+
+.token-row{display:flex;gap:8px;align-items:center}
+.token-row input{flex:1;min-width:0}
+.token-row .btn{white-space:nowrap}

@@ -8,8 +8,14 @@
   var statEl = $("#adminStat");
   var form = $("#tokenForm");
   var refreshBtn = $("#refreshBtn");
+  var toggleBtn = $("#toggleBtn");
   var token = "";
   try { token = localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { token = ""; }
+
+  // 口令只取十六进制字符：抹掉空格、连字符，统一小写
+  function normalize(v) {
+    return String(v || "").replace(/[^0-9a-fA-F]/g, "").toLowerCase();
+  }
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -59,20 +65,46 @@
     decide("加载中…", true);
     api("/api/admin/comments")
       .then(function (d) {
-        if (!d || !d.ok) { decide((d && d.error) || "加载失败", false); setMsg("", false); return; }
+        if (!d || !d.ok) {
+          var err = (d && d.error) || "加载失败";
+          if (err === "口令不对") {
+            err = "口令不对。点「显示」核对一下，应为 " + token.length + " 位十六进制字符";
+          }
+          decide(err, false);
+          setMsg("", false);
+          return;
+        }
         setMsg("口令有效", false);
         decide("共 " + d.total + " 条，显示最近 " + d.comments.length + " 条");
         render(d.comments || []);
       })
-      .catch(function () { decide("连不上服务", false); });
+      .catch(function () { decide("连不上服务，稍后点刷新", false); });
   }
 
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      token = (tokenInput && tokenInput.value || "").trim();
+      token = normalize(tokenInput && tokenInput.value);
+      if (tokenInput) tokenInput.value = token;
       try { localStorage.setItem(TOKEN_KEY, token); } catch (err) {}
       load();
+    });
+  }
+
+  if (toggleBtn && tokenInput) {
+    toggleBtn.addEventListener("click", function () {
+      var hidden = tokenInput.type === "password";
+      tokenInput.type = hidden ? "text" : "password";
+      toggleBtn.textContent = hidden ? "隐藏" : "显示";
+    });
+  }
+
+  if (tokenInput) {
+    tokenInput.addEventListener("input", function () {
+      var n = normalize(tokenInput.value).length;
+      if (n > 0 && n !== token.length) {
+        decide("已输入 " + n + " 位", false);
+      }
     });
   }
 

@@ -27,7 +27,10 @@
   </section>
 
   <form id="tokenForm" class="card comment-form" autocomplete="off">
-    <input id="token" type="password" placeholder="管理员口令" autocomplete="off">
+    <div class="token-row">
+      <input id="token" type="password" placeholder="管理员口令（16 位十六进制）" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <button class="btn btn-ghost" type="button" id="toggleBtn">显示</button>
+    </div>
     <div class="comment-ft">
       <span id="adminMsg" class="dim"></span>
       <button class="btn" type="submit">保存口令并加载</button>
