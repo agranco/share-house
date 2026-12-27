@@ -19,6 +19,13 @@
     return (S.releaseBase || "").replace(/\/+$/, "") + "/" + path.replace(/^\/+/, "");
   }
 
+  // 讨论串的键要统一：/forum 与 /forum.html 视为同一个页面
+  function normPath(p) {
+    var s = String(p || "/").replace(/\/+$/, "") || "/";
+    if (s === "/index" || s === "/index.html") return "/";
+    return s.replace(/\.html$/i, "").toLowerCase();
+  }
+
   // ---- 公共头部 ----
   var suffix = { index: "分享", downloads: "下载", forum: "讨论", "404": "页面不存在" }[page];
   document.title = S.name + (suffix ? " · " + suffix : "");
@@ -120,7 +127,7 @@
     var msg = $("#commentMsg");
     // 整页一个讨论主题（不吃 #锚点，避免每篇文章各开一个孤立话题）
     // ?p=<id> 时就是「这篇文章的讨论串」，与论坛总页互不干扰
-    var key = location.pathname + location.search;
+    var key = normPath(location.pathname) + location.search;
     var sending = false;
 
     // 文章讨论串的标题栏

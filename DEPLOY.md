@@ -33,6 +33,24 @@ gh release create v1.1 文件路径.zip --title "v1.1" --notes "更新说明"
 
 ## 评论数据
 
+### 用网页后台删（推荐）
+
+打开 <https://share-house-8dt.pages.dev/admin.html>，输入口令即可看到全部留言并逐条删除。
+这个页面没有入口链接，且带 `noindex`，不会被搜索引擎收录。
+
+口令存在 Pages 环境变量 `ADMIN_TOKEN` 里，本地副本在 `.admin-token`（已在 `.gitignore` 中）。
+
+换口令：
+
+```bash
+printf '%s' "新的口令" | wrangler pages secret put ADMIN_TOKEN --project-name=share-house
+wrangler pages deploy dist --project-name=share-house --branch=main
+```
+
+旧页面上保存过的口令存在浏览器 localStorage 里，换完要重新输入。
+
+### 用命令行删
+
 ```bash
 # 最近 20 条
 wrangler d1 execute share-house-comments --remote --command "SELECT id,name,content,created_at FROM comments ORDER BY id DESC LIMIT 20"

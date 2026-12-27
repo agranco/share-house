@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<title>评论管理</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233ddc97'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%230f1115'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="admin">
+
+<header class="topbar">
+  <a class="brand" href="index.html">分享屋</a>
+  <nav>
+    <a href="index.html">分享</a>
+    <a href="downloads.html">下载</a>
+    <a href="forum.html">讨论</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>评论管理</h1>
+    <p>这个页面没有入口链接，只有知道口令的人能用。</p>
+  </section>
+
+  <form id="tokenForm" class="card comment-form" autocomplete="off">
+    <input id="token" type="password" placeholder="管理员口令" autocomplete="off">
+    <div class="comment-ft">
+      <span id="adminMsg" class="dim"></span>
+      <button class="btn" type="submit">保存口令并加载</button>
+    </div>
+  </form>
+
+  <div class="comment-ft" style="margin:14px 0">
+    <span id="adminStat" class="dim">等待口令…</span>
+    <button class="btn btn-ghost" type="button" id="refreshBtn">刷新</button>
+  </div>
+
+  <div id="adminList" class="comment-list"></div>
+</main>
+
+<footer>删除是不可撤销的，删前看一眼路径和内容。</footer>
+
+<script src="assets/admin.js"></script>
+</body>
+</html>

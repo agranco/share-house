@@ -1,5 +1,6 @@
 dist/
 seed.sql
+.admin-token
 .wrangler/
 node_modules/
 *.zip

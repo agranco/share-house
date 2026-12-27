@@ -10,6 +10,7 @@
 | 源码仓库 | <https://github.com/agranco/share-house> |
 | 文件下载 | GitHub Releases（`config.js` 里的 `releaseBase`） |
 | 评论数据 | Cloudflare D1，数据库 `share-house-comments` |
+| 评论后台 | <https://share-house-8dt.pages.dev/admin.html>（要口令，见 `DEPLOY.md`） |
 
 > 早先部署过一份 `share-house.xiaole20000.workers.dev`，但 `workers.dev` 在国内被 **DNS 污染**
 > （解析到 199.59.149.205，Tumblr 的地址），所以主站改到 `pages.dev`，评论也迁到同域名的 Pages Functions。

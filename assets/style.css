@@ -116,3 +116,8 @@ footer{
 .comment-hd b{font-size:14px;color:var(--accent)}
 .comment-hd time{font-size:12px;color:var(--dim);white-space:nowrap}
 .comment-body{font-size:14px;color:#c3c9d6;word-break:break-word}
+
+.admin-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.admin-row .path{font-size:12px;color:var(--dim);word-break:break-all}
+.admin-row .del{color:#ff8a8a;border-color:#4a2f2f;padding:4px 10px;font-size:13px}
+.admin-row .del:hover{color:#ffb3b3;border-color:#7a4040}
