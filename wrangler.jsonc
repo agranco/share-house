@@ -1,0 +1,19 @@
+{
+  // 站点 + 评论 API 一次部署：静态文件走 assets，/api/* 进 Worker
+  "name": "share-house",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "share-house-comments",
+      "database_id": "e8e3361c-c7a1-49ec-b96c-6f5fe859be7d"
+    }
+  ]
+}

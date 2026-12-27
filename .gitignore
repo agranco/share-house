@@ -1,0 +1,6 @@
+dist/
+seed.sql
+.wrangler/
+node_modules/
+*.zip
+!files/*.zip
