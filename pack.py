@@ -19,7 +19,7 @@ EXCLUDE_FILES = {
     "serve.js", "pack.py", "README.md", "DEPLOY.md",
     "wrangler.jsonc", "schema.sql", "seed.sql",
 }
-EXCLUDE_DIRS = {"deploy", "dist", ".git", "__pycache__", "node_modules", "worker", ".wrangler"}
+EXCLUDE_DIRS = {"deploy", "dist", ".git", "__pycache__", "node_modules", "worker", "functions", ".wrangler"}
 
 
 def collect():

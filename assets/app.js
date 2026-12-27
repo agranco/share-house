@@ -31,10 +31,9 @@
 
   // ---- 首页列表 ----
   if (page === "index" && $("#postList")) {
-    if (!POSTS.length) {
-      $("#postList").innerHTML = '<div class="card"><p class="dim" style="margin:0">还没有内容，去 data/posts.js 加一条。</p></div>';
-    } else {
-      $("#postList").innerHTML = POSTS.map(function (p) {
+    var activeTag = "全部";
+
+    function cardOf(p) {
         var tags = (p.tags || []).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("");
         var url = p.file ? fileUrl(p.file.path) : "";
         var dl = url
@@ -45,11 +44,46 @@
             '<p class="desc">' + esc(p.desc || "") + "</p>" +
             '<div class="tags">' + tags + "</div>" +
             '<div class="card-ft">' + dl +
-              '<a class="btn btn-ghost" href="forum.html#' + esc(p.id) + '">去讨论</a>' +
+              '<a class="btn btn-ghost" href="forum.html?p=' + encodeURIComponent(p.id) + '">去讨论</a>' +
             "</div>" +
           "</article>";
-      }).join("");
     }
+
+    function renderList() {
+      if (!POSTS.length) {
+        $("#postList").innerHTML = '<div class="card"><p class="dim" style="margin:0">还没有内容，去 data/posts.js 加一条。</p></div>';
+        return;
+      }
+      var list = activeTag === "全部"
+        ? POSTS
+        : POSTS.filter(function (p) { return (p.tags || []).indexOf(activeTag) >= 0; });
+      $("#postList").innerHTML = list.length
+        ? list.map(cardOf).join("")
+        : '<div class="card"><p class="dim" style="margin:0">这个标签下还没有内容。</p></div>';
+    }
+
+    // 标签筛选
+    var bar = $("#tagFilter");
+    if (bar) {
+      var tags = ["全部"];
+      POSTS.forEach(function (p) {
+        (p.tags || []).forEach(function (t) { if (tags.indexOf(t) < 0) tags.push(t); });
+      });
+      bar.innerHTML = tags.map(function (t) {
+        return '<button type="button" data-tag="' + esc(t) + '"' + (t === "全部" ? ' class="on"' : "") + ">" + esc(t) + "</button>";
+      }).join("");
+      bar.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-tag]");
+        if (!btn) return;
+        activeTag = btn.getAttribute("data-tag");
+        Array.prototype.forEach.call(bar.querySelectorAll("button"), function (b) {
+          b.classList.toggle("on", b === btn);
+        });
+        renderList();
+      });
+    }
+
+    renderList();
   }
 
   // ---- 下载页 ----
@@ -80,18 +114,24 @@
     var app = $("#commentApp");
     if (!app) return;
 
-    var api = (S.apiBase || "").replace(/\/+$/, "");
+    var api = (S.apiBase || "/api").replace(/\/+$/, "");
     var form = $("#commentForm");
     var list = $("#commentList");
     var msg = $("#commentMsg");
     // 整页一个讨论主题（不吃 #锚点，避免每篇文章各开一个孤立话题）
-    var key = location.pathname;
+    // ?p=<id> 时就是「这篇文章的讨论串」，与论坛总页互不干扰
+    var key = location.pathname + location.search;
     var sending = false;
 
-    if (!api) {
-      if (list) list.innerHTML = '<p class="dim">评论服务还没配置（config.js 里的 apiBase）。</p>';
-      if (form) form.hidden = true;
-      return;
+    // 文章讨论串的标题栏
+    var topicId = new URLSearchParams(location.search).get("p");
+    var topicBar = $("#topicBar");
+    if (topicId && topicBar) {
+      var post = null;
+      POSTS.forEach(function (p) { if (p.id === topicId) post = p; });
+      topicBar.hidden = false;
+      topicBar.innerHTML = "<span>正在讨论：" + esc(post ? post.title : topicId) + "</span>" +
+        '<a href="forum.html">看全部讨论 →</a>';
     }
 
     function setMsg(text, bad) {

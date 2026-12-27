@@ -1,14 +1,9 @@
 {
-  // 站点 + 评论 API 一次部署：静态文件走 assets，/api/* 进 Worker
+  // Cloudflare Pages 项目配置：静态文件 + Pages Functions（评论 API）+ D1
+  // 注意：workers.dev 在国内被 DNS 污染，所以主站放 Pages（pages.dev 可达）
   "name": "share-house",
-  "main": "worker/index.js",
+  "pages_build_output_dir": "./dist",
   "compatibility_date": "2026-12-01",
-  "assets": {
-    "binding": "ASSETS",
-    "directory": "./dist",
-    "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*"]
-  },
   "d1_databases": [
     {
       "binding": "DB",

@@ -85,6 +85,18 @@ footer{
 }
 
 /* ---- 评论区 ---- */
+.tag-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.tag-filter button{
+  padding:6px 12px;border-radius:999px;border:1px solid var(--line);
+  background:transparent;color:var(--dim);font:inherit;font-size:13px;cursor:pointer;
+}
+.tag-filter button.on{background:rgba(61,220,151,.12);border-color:rgba(61,220,151,.4);color:var(--accent)}
+.topic-bar{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  background:rgba(90,169,255,.08);border:1px solid rgba(90,169,255,.25);
+  border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px;
+}
+.topic-bar a{color:var(--accent2);text-decoration:none;white-space:nowrap;font-size:13px}
 .comment-form{display:grid;gap:10px;margin-bottom:16px}
 .comment-form input,.comment-form textarea{
   width:100%;padding:10px 12px;border-radius:10px;
