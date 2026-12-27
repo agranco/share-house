@@ -14,13 +14,13 @@ window.POSTS = [
     title: "示例：一个工具包",
     date: "2026-12-26",
     tags: ["软件", "Windows"],
-    desc: "点下载能直接拿到文件。小文件放站内 files/ 目录，大文件以后换 GitHub Releases 或 R2。",
+    desc: "走 GitHub Releases 的下载链路（单文件最大 2 GB）。小文件也可以直接放站内 files/ 目录。",
     file: {
       name: "sample-tool.zip",
       size: "209 B",
-      // 站内文件：相对路径会部署到 /files/ 下
-      // 换成 Releases 时写 "v1.0/xxx.zip" 并填 config.js 的 releaseBase
-      path: "files/sample-tool.zip"
+      // 走 Releases：相对路径会拼上 config.js 的 releaseBase
+      // 站内文件则写成以 / 开头的绝对路径，例如 "/files/xxx.zip"
+      path: "v1.0/sample-tool.zip"
     }
   }
 ];
