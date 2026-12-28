@@ -3,26 +3,26 @@
 // 新增一条：复制一个对象，改 id / type / 标题 / 日期 / 描述
 window.POSTS = [
   {
+    id: "anime-republic",
+    type: "file",
+    title: "动漫共和国 1.0.0（安卓）",
+    date: "2026-12-28",
+    tags: ["影视", "安卓"],
+    desc: "看动漫/影视的安卓 App，约 109 MB。下载后需要允许「安装未知来源应用」再装。",
+    file: {
+      name: "anime-republic-1.0.0.apk",
+      size: "109 MB",
+      // 走 GitHub Releases：版本号/文件名
+      path: "v1.1/anime-republic-1.0.0.apk"
+    }
+  },
+  {
     id: "hello",
     type: "note",
     title: "开张",
     date: "2026-12-28",
     tags: ["公告"],
-    desc: "这个站终于能打开了。以后随手记点东西放这儿，慢慢长。"
-  },
-  {
-    id: "demo-file",
-    type: "file",
-    title: "示例文件（待替换成你自己的）",
-    date: "2026-12-27",
-    tags: ["文件"],
-    desc: "点下载能直接拿到文件。小文件放 files/ 目录，大文件走 GitHub Releases。",
-    file: {
-      name: "sample-tool.zip",
-      size: "209 B",
-      // 走 Releases 就写 "v1.0/xxx.zip"；站内文件写 "/files/xxx.zip"
-      path: "v1.0/sample-tool.zip"
-    }
+    desc: "这个站终于能打开了。以后随手记点东西、放点软件，慢慢长。"
   },
   {
     id: "demo-link",
@@ -30,7 +30,7 @@ window.POSTS = [
     title: "Cloudflare Pages 文档",
     date: "2026-12-26",
     tags: ["收藏"],
-    desc: "这个站就是用它托管的，免费的。",
+    desc: "这个站就是用它托管的，免费的。（示例条目，可删）",
     url: "https://developers.cloudflare.com/pages/"
   }
 ];
