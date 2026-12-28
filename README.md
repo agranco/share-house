@@ -77,13 +77,15 @@ gh release create v1.1 /path/to/big-file.zip --title "v1.1" --notes "更新说�
 ```
 my-site/
 ├── index.html      首页：简介 + 最近更新
-├── notes.html      碎碎念（type: "note"）
-├── downloads.html  文件柜（type: "file"）
+├── resources.html  资源分享（type: "file"）；旧 downloads.html 会自动跳转
 ├── forum.html      留言（免登录评论）
+├── changelog.html  更新日志（数据在 data/changelog.js）
 ├── about.html      关于我（内容在 config.js 的 about）
+├── glossary.html   术语表（渲染 GLOSSARY.md）
 ├── 404.html        找不到页面
 ├── config.js          站名 / 下载前缀 / 评论地址
 ├── data/posts.js      所有内容都在这里
+├── data/changelog.js  更新日志条目
 ├── assets/            样式和渲染脚本
 ├── files/             站内小文件（会打进 dist/）
 ├── functions/api/comments.js   评论 API（Pages Functions）

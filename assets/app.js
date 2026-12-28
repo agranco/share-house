@@ -10,7 +10,7 @@
     file: { label: "文件", cls: "t-file" },
     link: { label: "收藏", cls: "t-link" }
   };
-  var PAGE_TITLE = { index: "", notes: "碎碎念", downloads: "文件柜", forum: "留言", about: "关于", "404": "页面不存在" };
+  var PAGE_TITLE = { index: "", resources: "资源分享", forum: "留言", changelog: "更新日志", about: "关于", "404": "页面不存在" };
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -98,8 +98,8 @@
       : '<div class="card"><p class="dim" style="margin:0">还没写过东西。</p></div>';
   }
 
-  // ---- 文件柜 ----
-  if (page === "downloads" && $("#fileRows")) {
+  // ---- 资源分享 ----
+  if ((page === "resources" || page === "downloads") && $("#fileRows")) {
     if (!FILES.length) {
       $("#fileRows").innerHTML = '<tr><td colspan="3" class="dim">暂无文件。</td></tr>';
     } else {
@@ -119,6 +119,21 @@
     $("#aboutBody").innerHTML = paras.length
       ? paras.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("")
       : '<p class="dim">还没写自我介绍。</p>';
+  }
+
+  // ---- 更新日志 ----
+  if (page === "changelog" && $("#changelogList")) {
+    var log = window.CHANGELOG || [];
+    $("#changelogList").innerHTML = log.length
+      ? log.map(function (entry) {
+          return '<div class="log-entry">' +
+              '<div class="log-date">' + esc(entry.date) + "</div>" +
+              '<ul class="log-items">' +
+                (entry.items || []).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") +
+              "</ul>" +
+            "</div>";
+        }).join("")
+      : '<p class="dim">还没有记录。</p>';
   }
 
   // ---- 留言区（免登录）----

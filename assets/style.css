@@ -538,6 +538,45 @@ footer a:hover { color: var(--primary); }
 .turnstile-box { margin: 2px 0 2px; }
 .turnstile-box iframe { max-width: 100%; }
 
+/* ===== 更新日志 ===== */
+.log { display: grid; gap: 0; }
+
+.log-entry {
+  position: relative;
+  padding: 0 0 22px 22px;
+  border-left: 2px solid var(--outline);
+}
+
+.log-entry:last-child { border-left-color: transparent; padding-bottom: 4px; }
+
+.log-entry::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 3px var(--surface);
+}
+
+.log-date {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary-ink);
+  letter-spacing: .3px;
+  margin-bottom: 8px;
+}
+
+.log-items { margin: 0; padding-left: 18px; }
+.log-items li {
+  margin: 0 0 6px;
+  color: #3d4b55;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
 /* ===== 页面切换过渡 =====
    调节点：
    - 时长：180ms（旧页淡出）/ 220ms（新页淡入），建议 150–300ms

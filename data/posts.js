@@ -1,14 +1,13 @@
 // ===== 所有内容都在这里维护，改完打包部署即可 =====
 // type: "note" 碎碎念 / "file" 文件 / "link" 收藏链接
-// 新增一条：复制一个对象，改 id / type / 标题 / 日期 / 描述
 window.POSTS = [
   {
     id: "anime-republic",
     type: "file",
     title: "动漫共和国 1.0.0（安卓）",
     date: "2026-12-28",
-    tags: ["影视", "安卓"],
-    desc: "看动漫/影视的安卓 App，约 109 MB。下载后需要允许「安装未知来源应用」再装。",
+    tags: ["影视", "安卓", "转载"],
+    desc: "转载自 dongman.to，本站只做分享整合，不提供任何片源。安装包的版权与内容由原站负责，建议优先用下面的官网链接获取最新版。",
     file: {
       name: "anime-republic-1.0.0.apk",
       size: "109 MB",
@@ -17,21 +16,21 @@ window.POSTS = [
     }
   },
   {
+    id: "dongman-official",
+    type: "link",
+    title: "动漫共和国 官网",
+    date: "2026-12-28",
+    tags: ["官网", "影视"],
+    desc: "更推荐从这里下载：版本最新，也不经过本站。",
+    url: "https://www.dongman.to/"
+  },
+  {
     id: "hello",
     type: "note",
     title: "开张",
     date: "2026-12-28",
     tags: ["公告"],
-    desc: "这个站终于能打开了。以后随手记点东西、放点软件，慢慢长。"
-  },
-  {
-    id: "demo-link",
-    type: "link",
-    title: "Cloudflare Pages 文档",
-    date: "2026-12-26",
-    tags: ["收藏"],
-    desc: "这个站就是用它托管的，免费的。（示例条目，可删）",
-    url: "https://developers.cloudflare.com/pages/"
+    desc: "这里放我分享的软件，和随手记的一点东西。慢慢长。"
   }
 ];
 
