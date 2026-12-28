@@ -101,7 +101,8 @@
   // ---- 资源分享 ----
   if ((page === "resources" || page === "downloads") && $("#fileRows")) {
     if (!FILES.length) {
-      $("#fileRows").innerHTML = '<tr><td colspan="3" class="dim">暂无文件。</td></tr>';
+      $("#fileRows").innerHTML =
+        '<tr><td colspan="3" class="dim">暂时没有直接下载的文件。资源都以官网或原链接形式放在首页更新流里。</td></tr>';
     } else {
       $("#fileRows").innerHTML = FILES.map(function (f) {
         var url = fileUrl(f.path);

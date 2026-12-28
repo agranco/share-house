@@ -3,25 +3,19 @@
 window.POSTS = [
   {
     id: "anime-republic",
-    type: "file",
-    title: "动漫共和国 1.0.0（安卓）",
+    type: "note",
+    title: "动漫共和国（安卓）",
     date: "2026-12-28",
     tags: ["影视", "安卓", "转载"],
-    desc: "转载自 dongman.to，本站只做分享整合，不提供任何片源。安装包的版权与内容由原站负责，建议优先用下面的官网链接获取最新版。",
-    file: {
-      name: "anime-republic-1.0.0.apk",
-      size: "109 MB",
-      // 走 GitHub Releases：版本号/文件名
-      path: "v1.1/anime-republic-1.0.0.apk"
-    }
+    desc: "转载/推荐自 dongman.to。本站不提供安装包，也不提供任何片源，请从官网获取最新版（下面有链接）。"
   },
   {
     id: "dongman-official",
     type: "link",
-    title: "动漫共和国 官网",
+    title: "动漫共和国 官网下载",
     date: "2026-12-28",
     tags: ["官网", "影视"],
-    desc: "更推荐从这里下载：版本最新，也不经过本站。",
+    desc: "从官网下载：版本最新，也不经过本站。",
     url: "https://www.dongman.to/"
   },
   {
