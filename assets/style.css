@@ -41,6 +41,24 @@ main{max-width:760px;margin:0 auto;padding:20px 16px 40px}
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 .hero p{margin:0;color:var(--dim);font-size:14px}
+.hero .intro{margin-top:10px;color:#c3c9d6;font-size:14px;line-height:1.75}
+
+.section{margin-top:6px}
+.section-hd{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 12px}
+.section-hd h2{margin:0;font-size:16px;font-weight:650}
+.section-hd .more{color:var(--dim);font-size:13px;text-decoration:none}
+.section-hd .more:hover{color:var(--accent)}
+
+.badge{
+  display:inline-block;margin-right:8px;padding:1px 7px;border-radius:6px;
+  font-size:11px;font-weight:500;vertical-align:2px;
+}
+.t-note{background:rgba(61,220,151,.12);color:var(--accent);border:1px solid rgba(61,220,151,.25)}
+.t-file{background:rgba(90,169,255,.12);color:var(--accent2);border:1px solid rgba(90,169,255,.25)}
+.t-link{background:rgba(255,190,90,.12);color:#ffbe5a;border:1px solid rgba(255,190,90,.25)}
+
+.about p{margin:0 0 12px;color:#c3c9d6;font-size:15px;line-height:1.8}
+.about p:last-child{margin-bottom:0}
 
 .cards{display:grid;gap:14px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}

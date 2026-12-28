@@ -5,6 +5,13 @@
   var page = document.body.dataset.page || "index";
   var $ = function (s) { return document.querySelector(s); };
 
+  var TYPES = {
+    note: { label: "碎碎念", cls: "t-note" },
+    file: { label: "文件", cls: "t-file" },
+    link: { label: "收藏", cls: "t-link" }
+  };
+  var PAGE_TITLE = { index: "", notes: "碎碎念", downloads: "文件柜", forum: "留言", about: "关于", "404": "页面不存在" };
+
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -26,74 +33,72 @@
     return s.replace(/\.html$/i, "").toLowerCase();
   }
 
+  function sortedPosts(filter) {
+    var list = (filter || POSTS.slice()).filter(Boolean);
+    return list.slice().sort(function (a, b) {
+      var da = String(a.date || ""), db = String(b.date || "");
+      if (da === db) return String(b.id).localeCompare(String(a.id));
+      return da < db ? 1 : -1;
+    });
+  }
+
+  function badge(p) {
+    var t = TYPES[p.type] || { label: "更新", cls: "t-note" };
+    return '<span class="badge ' + t.cls + '">' + t.label + "</span>";
+  }
+
+  function actionOf(p) {
+    if (p.type === "file" && p.file) {
+      var url = fileUrl(p.file.path);
+      return url
+        ? '<a class="btn" href="' + esc(url) + '" rel="noopener" download>下载 ' + esc(p.file.name || "文件") + "</a>"
+        : '<span class="btn" aria-disabled="true">文件待上传</span>';
+    }
+    if (p.type === "link" && p.url) {
+      return '<a class="btn" href="' + esc(p.url) + '" rel="noopener" target="_blank">打开链接</a>';
+    }
+    return "";
+  }
+
+  function cardOf(p) {
+    var tags = (p.tags || []).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("");
+    var act = actionOf(p);
+    return '<article class="card">' +
+        '<div class="card-hd"><h2>' + badge(p) + esc(p.title) + "</h2><time>" + esc(p.date || "") + "</time></div>" +
+        '<p class="desc">' + esc(p.desc || "") + "</p>" +
+        (tags ? '<div class="tags">' + tags + "</div>" : "") +
+        (act ? '<div class="card-ft">' + act + "</div>" : "") +
+      "</article>";
+  }
+
   // ---- 公共头部 ----
-  var suffix = { index: "分享", downloads: "下载", forum: "讨论", "404": "页面不存在" }[page];
-  document.title = S.name + (suffix ? " · " + suffix : "");
+  document.title = S.name + (PAGE_TITLE[page] ? " · " + PAGE_TITLE[page] : "");
   if ($("#brand")) $("#brand").textContent = S.name;
-  if ($("#heroTitle")) $("#heroTitle").textContent = S.name;
+  // 只有首页的大标题用站名，其他页的标题各自写死
+  if (page === "index" && $("#heroTitle")) $("#heroTitle").textContent = S.name;
   if ($("#heroTagline")) $("#heroTagline").textContent = S.tagline || "";
+  if ($("#heroIntro")) $("#heroIntro").textContent = S.intro || "";
   Array.prototype.forEach.call(document.querySelectorAll("nav a"), function (a) {
     if (a.getAttribute("href") === page + ".html") a.classList.add("active");
   });
 
-  // ---- 首页列表 ----
-  if (page === "index" && $("#postList")) {
-    var activeTag = "全部";
-
-    function cardOf(p) {
-        var tags = (p.tags || []).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("");
-        var url = p.file ? fileUrl(p.file.path) : "";
-        var dl = url
-          ? '<a class="btn" href="' + esc(url) + '" rel="noopener" download>下载 ' + esc(p.file.name || "文件") + "</a>"
-          : '<span class="btn" aria-disabled="true">文件待上传</span>';
-        return '<article class="card">' +
-            '<div class="card-hd"><h2>' + esc(p.title) + "</h2><time>" + esc(p.date || "") + "</time></div>" +
-            '<p class="desc">' + esc(p.desc || "") + "</p>" +
-            '<div class="tags">' + tags + "</div>" +
-            '<div class="card-ft">' + dl +
-              '<a class="btn btn-ghost" href="forum.html?p=' + encodeURIComponent(p.id) + '">去讨论</a>' +
-            "</div>" +
-          "</article>";
-    }
-
-    function renderList() {
-      if (!POSTS.length) {
-        $("#postList").innerHTML = '<div class="card"><p class="dim" style="margin:0">还没有内容，去 data/posts.js 加一条。</p></div>';
-        return;
-      }
-      var list = activeTag === "全部"
-        ? POSTS
-        : POSTS.filter(function (p) { return (p.tags || []).indexOf(activeTag) >= 0; });
-      $("#postList").innerHTML = list.length
-        ? list.map(cardOf).join("")
-        : '<div class="card"><p class="dim" style="margin:0">这个标签下还没有内容。</p></div>';
-    }
-
-    // 标签筛选
-    var bar = $("#tagFilter");
-    if (bar) {
-      var tags = ["全部"];
-      POSTS.forEach(function (p) {
-        (p.tags || []).forEach(function (t) { if (tags.indexOf(t) < 0) tags.push(t); });
-      });
-      bar.innerHTML = tags.map(function (t) {
-        return '<button type="button" data-tag="' + esc(t) + '"' + (t === "全部" ? ' class="on"' : "") + ">" + esc(t) + "</button>";
-      }).join("");
-      bar.addEventListener("click", function (e) {
-        var btn = e.target.closest("button[data-tag]");
-        if (!btn) return;
-        activeTag = btn.getAttribute("data-tag");
-        Array.prototype.forEach.call(bar.querySelectorAll("button"), function (b) {
-          b.classList.toggle("on", b === btn);
-        });
-        renderList();
-      });
-    }
-
-    renderList();
+  // ---- 首页：最近更新 ----
+  if (page === "index" && $("#feed")) {
+    var latest = sortedPosts().slice(0, 8);
+    $("#feed").innerHTML = latest.length
+      ? latest.map(cardOf).join("")
+      : '<div class="card"><p class="dim" style="margin:0">还没有内容，去 data/posts.js 加一条。</p></div>';
   }
 
-  // ---- 下载页 ----
+  // ---- 碎碎念 ----
+  if (page === "notes" && $("#noteList")) {
+    var notes = sortedPosts(POSTS.filter(function (p) { return p.type === "note"; }));
+    $("#noteList").innerHTML = notes.length
+      ? notes.map(cardOf).join("")
+      : '<div class="card"><p class="dim" style="margin:0">还没写过东西。</p></div>';
+  }
+
+  // ---- 文件柜 ----
   if (page === "downloads" && $("#fileRows")) {
     if (!FILES.length) {
       $("#fileRows").innerHTML = '<tr><td colspan="3" class="dim">暂无文件。</td></tr>';
@@ -108,13 +113,17 @@
     }
   }
 
-  // ---- 讨论区（自建评论，免登录）----
+  // ---- 关于 ----
+  if (page === "about" && $("#aboutBody")) {
+    var paras = S.about || [];
+    $("#aboutBody").innerHTML = paras.length
+      ? paras.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("")
+      : '<p class="dim">还没写自我介绍。</p>';
+  }
+
+  // ---- 留言区（免登录）----
   function fmtTime(ts) {
-    try {
-      return new Date(ts).toLocaleString("zh-CN", { hour12: false });
-    } catch (e) {
-      return "";
-    }
+    try { return new Date(ts).toLocaleString("zh-CN", { hour12: false }); } catch (e) { return ""; }
   }
 
   function mountComments() {
@@ -125,12 +134,9 @@
     var form = $("#commentForm");
     var list = $("#commentList");
     var msg = $("#commentMsg");
-    // 整页一个讨论主题（不吃 #锚点，避免每篇文章各开一个孤立话题）
-    // ?p=<id> 时就是「这篇文章的讨论串」，与论坛总页互不干扰
     var key = normPath(location.pathname) + location.search;
     var sending = false;
 
-    // 文章讨论串的标题栏
     var topicId = new URLSearchParams(location.search).get("p");
     var topicBar = $("#topicBar");
     if (topicId && topicBar) {
@@ -138,7 +144,7 @@
       POSTS.forEach(function (p) { if (p.id === topicId) post = p; });
       topicBar.hidden = false;
       topicBar.innerHTML = "<span>正在讨论：" + esc(post ? post.title : topicId) + "</span>" +
-        '<a href="forum.html">看全部讨论 →</a>';
+        '<a href="forum.html">看全部 →</a>';
     }
 
     function setMsg(text, bad) {
@@ -204,10 +210,7 @@
               setMsg((d && d.error) || "发布失败", true);
             }
           })
-          .catch(function () {
-            sending = false;
-            setMsg("网络出错，稍后再试", true);
-          });
+          .catch(function () { sending = false; setMsg("网络出错，稍后再试", true); });
       });
     }
 
