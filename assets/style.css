@@ -586,3 +586,51 @@ footer a:hover { color: var(--primary); }
     animation: none;
   }
 }
+
+/* ===== 入场与微交互（纯 CSS，无依赖）=====
+   调节点：
+   - 卡片错峰：每条延迟 40ms，最多排 8 条
+   - 首屏文字：0 / 60 / 120 / 180ms 分四级出现
+   - 想全关：删掉这一段即可
+*/
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero h1 { animation: rise-in 380ms cubic-bezier(.2, .8, .2, 1) both; }
+.hero p { animation: rise-in 380ms cubic-bezier(.2, .8, .2, 1) 60ms both; }
+.hero .intro { animation-delay: 120ms; }
+.hero-actions { animation: rise-in 380ms cubic-bezier(.2, .8, .2, 1) 180ms both; }
+
+.cards > * {
+  animation: rise-in 300ms cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.cards > *:nth-child(1) { animation-delay: 40ms; }
+.cards > *:nth-child(2) { animation-delay: 80ms; }
+.cards > *:nth-child(3) { animation-delay: 120ms; }
+.cards > *:nth-child(4) { animation-delay: 160ms; }
+.cards > *:nth-child(5) { animation-delay: 200ms; }
+.cards > *:nth-child(6) { animation-delay: 240ms; }
+.cards > *:nth-child(7) { animation-delay: 280ms; }
+.cards > *:nth-child(8) { animation-delay: 320ms; }
+
+.card {
+  transition: transform 180ms cubic-bezier(.2, .8, .2, 1), box-shadow 180ms ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+}
+
+.btn:active { transform: scale(.97); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero h1, .hero p, .hero .intro, .hero-actions, .cards > * {
+    animation: none;
+  }
+  .card:hover { transform: none; }
+  .btn:active { transform: none; }
+}
