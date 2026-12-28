@@ -17,7 +17,7 @@ DIST = os.path.join(SRC, "dist")
 # 这些是开发/部署用的，不进发布目录
 EXCLUDE_FILES = {
     "serve.js", "pack.py", "README.md", "DEPLOY.md",
-    "wrangler.jsonc", "schema.sql", "seed.sql",
+    "wrangler.jsonc", "schema.sql", "seed.sql", "MAINTENANCE.md",
 }
 EXCLUDE_DIRS = {"deploy", "dist", ".git", "__pycache__", "node_modules", "worker", "functions", ".wrangler"}
 
