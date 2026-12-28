@@ -473,3 +473,52 @@ footer {
 
 footer a { color: var(--on-surface-variant); text-decoration: none; }
 footer a:hover { color: var(--primary); }
+
+/* ===== 页面切换过渡 =====
+   调节点：
+   - 时长：180ms（旧页淡出）/ 220ms（新页淡入），建议 150–300ms
+   - 位移：6–8px，超过 12px 会显得晃
+   - 缓动：cubic-bezier(.2,.8,.2,1) 收尾更自然
+*/
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: vt-out 180ms cubic-bezier(.4, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: vt-in 220ms cubic-bezier(.2, .8, .2, 1) both;
+}
+
+@keyframes vt-out {
+  to { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes vt-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+/* 不支持 View Transitions 的浏览器（旧 Safari / 部分 WebView）：至少给个淡入 */
+@supports not (view-transition-name: none) {
+  main {
+    animation: page-in 200ms ease-out both;
+  }
+  @keyframes page-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+/* 系统开了「减少动态效果」就完全关掉 */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+  main {
+    animation: none;
+  }
+}
