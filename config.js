@@ -11,6 +11,10 @@ window.SITE = {
   // 评论服务地址。留空 = 用同源 /api（Pages Functions + D1）
   apiBase: "",
 
+  // Cloudflare Turnstile 人机验证的 sitekey（公开的，可以进仓库）
+  // 留空则完全不渲染验证框，只靠蜜罐 + 限流
+  turnstileSiteKey: "0x4AAAAAAHFO6SkRCLbTDSCI",
+
   // 「关于」页内容，支持空行分段
   about: [
     "我是小乐。",

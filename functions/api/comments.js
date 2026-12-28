@@ -28,6 +28,24 @@ async function ipHash(request) {
     .join("");
 }
 
+// 向 Cloudflare 校验人机验证令牌
+async function verifyTurnstile(secret, token, ip) {
+  try {
+    const form = new URLSearchParams();
+    form.set("secret", secret);
+    form.set("response", token);
+    if (ip && ip !== "0.0.0.0") form.set("remoteip", ip);
+    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      body: form
+    });
+    const j = await r.json();
+    return !!(j && j.success);
+  } catch (e) {
+    return false;
+  }
+}
+
 export async function onRequestGet(context) {
   const url = new URL(context.request.url);
   const path = clean(url.searchParams.get("path"), 200) || "/";
@@ -60,16 +78,27 @@ export async function onRequestPost(context) {
   if (!content) return json({ ok: false, error: "内容不能为空" }, 400);
 
   try {
-    const hash = await ipHash(context.request);
+    const ip = context.request.headers.get("cf-connecting-ip") || "0.0.0.0";
     const now = Date.now();
+
+    // 人机验证：配了密钥且带了令牌就必须通过；没带令牌则把限流窗口拉长到 60 秒
+    const secret = context.env.TURNSTILE_SECRET || "";
+    const token = typeof body.turnstileToken === "string" ? body.turnstileToken.slice(0, 2048) : "";
+    if (secret && token) {
+      const human = await verifyTurnstile(secret, token, ip);
+      if (!human) return json({ ok: false, error: "人机验证没通过，刷新页面再试" }, 400);
+    }
+    const windowMs = secret && !token ? 60000 : 20000;
+
+    const hash = await ipHash(context.request);
 
     const recent = await context.env.DB.prepare(
       "SELECT COUNT(*) AS n FROM comments WHERE ip_hash = ? AND created_at > ?"
     )
-      .bind(hash, now - 20000)
+      .bind(hash, now - windowMs)
       .first();
     if (recent && recent.n > 0) {
-      return json({ ok: false, error: "发得太快了，等 20 秒再来" }, 429);
+      return json({ ok: false, error: "发得太快了，等 " + windowMs / 1000 + " 秒再来" }, 429);
     }
 
     await context.env.DB.prepare(

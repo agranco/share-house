@@ -533,6 +533,11 @@ footer a:hover { color: var(--primary); }
 .md-table th, .md-table td { padding: 10px 12px; font-size: 13px; line-height: 1.65; }
 .md-table th { background: var(--surface-low); white-space: nowrap; }
 
+/* ===== Turnstile 人机验证 ===== */
+.turnstile-box:empty { display: none; }
+.turnstile-box { margin: 2px 0 2px; }
+.turnstile-box iframe { max-width: 100%; }
+
 /* ===== 页面切换过渡 =====
    调节点：
    - 时长：180ms（旧页淡出）/ 220ms（新页淡入），建议 150–300ms

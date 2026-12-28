@@ -5,3 +5,5 @@ seed.sql
 node_modules/
 *.zip
 !files/*.zip
+.turnstile-secret
+.turnstile-sitekey

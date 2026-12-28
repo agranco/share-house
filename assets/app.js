@@ -136,6 +136,36 @@
     var msg = $("#commentMsg");
     var key = normPath(location.pathname) + location.search;
     var sending = false;
+    var tsToken = "";
+    var tsWidgetId = null;
+
+    // ---- Turnstile 人机验证（脚本加载失败不影响发留言，只是限流更严）----
+    if (S.turnstileSiteKey && $("#turnstileBox")) {
+      var tsScript = document.createElement("script");
+      tsScript.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      tsScript.async = true;
+      tsScript.defer = true;
+      tsScript.onload = function () {
+        try {
+          tsWidgetId = window.turnstile.render("#turnstileBox", {
+            sitekey: S.turnstileSiteKey,
+            theme: "light",
+            size: "flexible",
+            callback: function (t) { tsToken = t; },
+            "expired-callback": function () { tsToken = ""; },
+            "error-callback": function () { tsToken = ""; }
+          });
+        } catch (e) {}
+      };
+      document.head.appendChild(tsScript);
+    }
+
+    function resetTurnstile() {
+      tsToken = "";
+      if (tsWidgetId !== null && window.turnstile) {
+        try { window.turnstile.reset(tsWidgetId); } catch (e) {}
+      }
+    }
 
     var topicId = new URLSearchParams(location.search).get("p");
     var topicBar = $("#topicBar");
@@ -196,7 +226,8 @@
             path: key,
             name: nameEl ? nameEl.value : "",
             content: text,
-            website: trapEl ? trapEl.value : ""
+            website: trapEl ? trapEl.value : "",
+            turnstileToken: tsToken
           })
         })
           .then(function (r) { return r.json(); })
@@ -205,9 +236,11 @@
             if (d && d.ok) {
               if (contentEl) contentEl.value = "";
               setMsg("已发布");
+              resetTurnstile();
               load();
             } else {
               setMsg((d && d.error) || "发布失败", true);
+              resetTurnstile();
             }
           })
           .catch(function () { sending = false; setMsg("网络出错，稍后再试", true); });
