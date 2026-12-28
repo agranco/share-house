@@ -104,5 +104,5 @@ server.on("error", (err) => {
 });
 
 server.listen(PORT, "::", () => {
-  console.log("分享屋已启动 → http://127.0.0.1:" + PORT + "  （IPv4/IPv6 都收）");
+  console.log("小乐的分享站已启动 → http://127.0.0.1:" + PORT + "  （IPv4/IPv6 都收）");
 });

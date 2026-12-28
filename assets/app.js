@@ -1,5 +1,5 @@
 (function () {
-  var S = window.SITE || { name: "分享屋" };
+  var S = window.SITE || { name: "小乐的分享站" };
   var POSTS = window.POSTS || [];
   var FILES = window.FILES || [];
   var page = document.body.dataset.page || "index";

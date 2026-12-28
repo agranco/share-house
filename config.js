@@ -1,6 +1,6 @@
 // ===== 站点配置：改这一个文件就能换名字、换链接 =====
 window.SITE = {
-  name: "小乐的分享屋",
+  name: "小乐的分享站",
   tagline: "文件、软件与碎碎念，随便翻～",
 
   // 大文件走 GitHub Releases：这里填 Releases 的固定前缀
