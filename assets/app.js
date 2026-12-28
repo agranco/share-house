@@ -43,8 +43,10 @@
   }
 
   function badge(p) {
-    var t = TYPES[p.type] || { label: "更新", cls: "t-note" };
-    return '<span class="badge ' + t.cls + '">' + t.label + "</span>";
+    // 普通随笔不挂标签，只给文件/链接这两类显示类型
+    if (p.type !== "file" && p.type !== "link") return "";
+    var t = TYPES[p.type];
+    return t ? '<span class="badge ' + t.cls + '">' + t.label + "</span>" : "";
   }
 
   function actionOf(p) {
