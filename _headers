@@ -1,0 +1,55 @@
+# Cloudflare Pages 缓存与安全头
+#
+# 两个关键点（踩过坑）：
+# 1. Pages 默认给 HTML 加 Cache-Control: public, max-age=0, must-revalidate；
+#    必须先写「! Cache-Control」把默认值摘掉，再写自己的值，否则会变成两个值拼接。
+# 2. 通配符 /*.html 对 HTML 不生效（实测），所以每个页面要写明确路径。
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/
+  ! Cache-Control
+  Cache-Control: public, max-age=60
+
+/resources
+  ! Cache-Control
+  Cache-Control: public, max-age=60
+
+/forum
+  ! Cache-Control
+  Cache-Control: public, max-age=60
+
+/changelog
+  ! Cache-Control
+  Cache-Control: public, max-age=60
+
+/about
+  ! Cache-Control
+  Cache-Control: public, max-age=60
+
+/glossary
+  ! Cache-Control
+  Cache-Control: public, max-age=60
+
+/downloads
+  ! Cache-Control
+  Cache-Control: public, max-age=60
+
+/index
+  ! Cache-Control
+  Cache-Control: public, max-age=60
+
+/admin
+  ! Cache-Control
+  Cache-Control: no-store
+
+/assets/*
+  Cache-Control: public, max-age=600
+
+/data/*
+  Cache-Control: public, max-age=60
+
+/files/*
+  Cache-Control: public, max-age=3600

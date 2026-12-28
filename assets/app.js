@@ -33,6 +33,13 @@
     return s.replace(/\.html$/i, "").toLowerCase();
   }
 
+  // 导航高亮：href 写的是不带后缀的相对地址（resources / forum …）
+  function navName(href) {
+    var s = String(href || "").replace(/[?#].*$/, "").replace(/\.html$/i, "").replace(/\/+$/, "");
+    if (s === "" || s === "/" || s === "/index" || s === "index") return "index";
+    return s.replace(/^.*\//, "");
+  }
+
   function sortedPosts(filter) {
     var list = (filter || POSTS.slice()).filter(Boolean);
     return list.slice().sort(function (a, b) {
@@ -81,7 +88,7 @@
   if ($("#heroTagline")) $("#heroTagline").textContent = S.tagline || "";
   if ($("#heroIntro")) $("#heroIntro").textContent = S.intro || "";
   Array.prototype.forEach.call(document.querySelectorAll("nav a"), function (a) {
-    if (a.getAttribute("href") === page + ".html") a.classList.add("active");
+    if (navName(a.getAttribute("href")) === page) a.classList.add("active");
   });
 
   // ---- 首页：最近更新 ----

@@ -588,19 +588,19 @@ footer a:hover { color: var(--primary); }
 }
 
 ::view-transition-old(root) {
-  animation: vt-out 180ms cubic-bezier(.4, 0, 1, 1) both;
+  animation: vt-out 120ms cubic-bezier(.4, 0, 1, 1) both;
 }
 
 ::view-transition-new(root) {
-  animation: vt-in 220ms cubic-bezier(.2, .8, .2, 1) both;
+  animation: vt-in 160ms cubic-bezier(.2, .8, .2, 1) both;
 }
 
 @keyframes vt-out {
-  to { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 0; transform: translateY(-4px); }
 }
 
 @keyframes vt-in {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(5px); }
 }
 
 /* 不支持 View Transitions 的浏览器（旧 Safari / 部分 WebView）：至少给个淡入 */
@@ -637,26 +637,26 @@ footer a:hover { color: var(--primary); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-.hero h1 { animation: rise-in 380ms cubic-bezier(.2, .8, .2, 1) both; }
-.hero p { animation: rise-in 380ms cubic-bezier(.2, .8, .2, 1) 60ms both; }
-.hero .intro { animation-delay: 120ms; }
-.hero-actions { animation: rise-in 380ms cubic-bezier(.2, .8, .2, 1) 180ms both; }
+.hero h1 { animation: rise-in 240ms cubic-bezier(.2, .8, .2, 1) both; }
+.hero p { animation: rise-in 240ms cubic-bezier(.2, .8, .2, 1) 30ms both; }
+.hero .intro { animation-delay: 60ms; }
+.hero-actions { animation: rise-in 240ms cubic-bezier(.2, .8, .2, 1) 90ms both; }
 
 .cards > * {
-  animation: rise-in 300ms cubic-bezier(.2, .8, .2, 1) both;
+  animation: rise-in 220ms cubic-bezier(.2, .8, .2, 1) both;
 }
 
-.cards > *:nth-child(1) { animation-delay: 40ms; }
-.cards > *:nth-child(2) { animation-delay: 80ms; }
-.cards > *:nth-child(3) { animation-delay: 120ms; }
-.cards > *:nth-child(4) { animation-delay: 160ms; }
-.cards > *:nth-child(5) { animation-delay: 200ms; }
-.cards > *:nth-child(6) { animation-delay: 240ms; }
-.cards > *:nth-child(7) { animation-delay: 280ms; }
-.cards > *:nth-child(8) { animation-delay: 320ms; }
+.cards > *:nth-child(1) { animation-delay: 20ms; }
+.cards > *:nth-child(2) { animation-delay: 40ms; }
+.cards > *:nth-child(3) { animation-delay: 60ms; }
+.cards > *:nth-child(4) { animation-delay: 80ms; }
+.cards > *:nth-child(5) { animation-delay: 100ms; }
+.cards > *:nth-child(6) { animation-delay: 100ms; }
+.cards > *:nth-child(7) { animation-delay: 100ms; }
+.cards > *:nth-child(8) { animation-delay: 100ms; }
 
 .card {
-  transition: transform 180ms cubic-bezier(.2, .8, .2, 1), box-shadow 180ms ease;
+  transition: transform 140ms cubic-bezier(.2, .8, .2, 1), box-shadow 140ms ease;
 }
 
 .card:hover {
