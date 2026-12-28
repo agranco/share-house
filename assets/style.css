@@ -3,8 +3,24 @@
    想换主色调：改 --hue（色相，0-360）；参考站用的是 200 左右的青蓝
 */
 
+/* ===== 字体 =====
+   参考 murdok.me 的搭配：Outfit（英文/数字）+ JetBrains Mono（等宽）+ 系统中文。
+   字体文件由 @fontsource 提供（SIL Open Font License），自托管，不依赖 Google Fonts。
+*/
+@font-face { font-family: "Outfit"; src: url("fonts/outfit-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Outfit"; src: url("fonts/outfit-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Outfit"; src: url("fonts/outfit-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Outfit"; src: url("fonts/outfit-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Outfit"; src: url("fonts/outfit-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+
 :root {
   --hue: 200;
+
+  /* 字体：英文用 Outfit，中文回落到系统字体 */
+  --font-sans: "Outfit", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* 表面层级 */
   --surface: #f7fafd;
@@ -42,13 +58,13 @@ body {
   margin: 0;
   background: var(--surface);
   color: var(--on-surface);
-  font: 15px/1.7 -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  font: 15px/1.7 var(--font-sans);
   -webkit-font-smoothing: antialiased;
   padding-bottom: env(safe-area-inset-bottom);
 }
 
 code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 12.5px;
   background: var(--surface-container);
   color: var(--primary-ink);
@@ -57,6 +73,8 @@ code {
 }
 
 a { color: var(--primary); }
+
+@media (min-width: 768px) { body { font-size: 16px; } }
 
 /* ===== 顶部应用栏 ===== */
 .topbar {

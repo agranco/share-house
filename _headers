@@ -51,5 +51,8 @@
 /data/*
   Cache-Control: public, max-age=60
 
+/assets/fonts/*
+  Cache-Control: public, max-age=2592000
+
 /files/*
   Cache-Control: public, max-age=3600
