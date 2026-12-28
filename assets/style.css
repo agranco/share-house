@@ -577,36 +577,63 @@ footer a:hover { color: var(--primary); }
   line-height: 1.75;
 }
 
-/* ===== 页面切换过渡 =====
+/* ===== 页面切换过渡（View Transitions）=====
+   思路：顶栏不动、只让内容区淡入淡出，避免整页快照一起晃。
    调节点：
-   - 时长：180ms（旧页淡出）/ 220ms（新页淡入），建议 150–300ms
-   - 位移：6–8px，超过 12px 会显得晃
-   - 缓动：cubic-bezier(.2,.8,.2,1) 收尾更自然
+   - 旧内容淡出 90ms（要快，否则显得迟钝）
+   - 新内容淡入 190ms + 上移 4px（幅度小才不晕）
+   - 想全关：把下面的 navigation: auto 改成 none
 */
 @view-transition {
   navigation: auto;
 }
 
-::view-transition-old(root) {
-  animation: vt-out 120ms cubic-bezier(.4, 0, 1, 1) both;
+/* 顶栏单独成一“层”，跨页面保持不动 */
+.topbar {
+  view-transition-name: topbar;
 }
 
+/* 内容区单独淡入淡出 */
+main {
+  view-transition-name: content;
+}
+
+/* 顶栏：不做任何动画，页面切换时它像固定住一样 */
+::view-transition-group(topbar) {
+  animation: none;
+}
+
+::view-transition-old(topbar),
+::view-transition-new(topbar) {
+  animation: none;
+}
+
+/* 根（背景）：不参与动画，避免整页闪一下 */
+::view-transition-old(root),
 ::view-transition-new(root) {
-  animation: vt-in 160ms cubic-bezier(.2, .8, .2, 1) both;
+  animation: none;
+}
+
+::view-transition-old(content) {
+  animation: vt-out 90ms ease-out both;
+}
+
+::view-transition-new(content) {
+  animation: vt-in 190ms cubic-bezier(.2, .8, .2, 1) both;
 }
 
 @keyframes vt-out {
-  to { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 0; }
 }
 
 @keyframes vt-in {
-  from { opacity: 0; transform: translateY(5px); }
+  from { opacity: 0; transform: translateY(4px); }
 }
 
-/* 不支持 View Transitions 的浏览器（旧 Safari / 部分 WebView）：至少给个淡入 */
+/* 不支持 View Transitions 的浏览器：给内容一个短淡入 */
 @supports not (view-transition-name: none) {
   main {
-    animation: page-in 200ms ease-out both;
+    animation: page-in 160ms ease-out both;
   }
   @keyframes page-in {
     from { opacity: 0; }
@@ -614,16 +641,25 @@ footer a:hover { color: var(--primary); }
   }
 }
 
-/* 系统开了「减少动态效果」就完全关掉 */
+/* 系统开了「减少动态效果」：全关 */
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
+  ::view-transition-old(content),
+  ::view-transition-new(content) {
     animation: none;
   }
   main {
     animation: none;
   }
+}
+
+/* 站内跳转时不重播入场动画（否则会跟换页动画打架，看着一顿一顿） */
+html.internal-nav .hero h1,
+html.internal-nav .hero p,
+html.internal-nav .hero .intro,
+html.internal-nav .hero-actions,
+html.internal-nav .cards > * {
+  animation: none !important;
 }
 
 /* ===== 入场与微交互（纯 CSS，无依赖）=====

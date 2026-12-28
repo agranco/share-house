@@ -46,7 +46,7 @@
   Cache-Control: no-store
 
 /assets/*
-  Cache-Control: public, max-age=600
+  Cache-Control: public, max-age=120
 
 /data/*
   Cache-Control: public, max-age=60
